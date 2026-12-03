@@ -47,7 +47,7 @@ function toast(message, onUndo) {
   b.onclick = () => { onUndo(); $('#toast').hidden = true; };
   $('#toast').hidden = false;
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => $('#toast').hidden = true, 6000);
+  if (!onUndo) toastTimer = setTimeout(() => $('#toast').hidden = true, 6000);
 }
 
 const page = document.body.dataset.page;
@@ -84,7 +84,25 @@ if (page === 'reading') {
     $$('input[data-key]').forEach(i => i.value = draft[i.dataset.key]);
     $('#leftOnly').checked = draft.leftOnly;
   }
-  function apply() { applied = { ...draft }; store.set('reading', applied); syncControls(); render(); }
+  // Widget history: one step per change, including Reset to Default
+  let committed = { ...applied }, past = [], future = [];
+  function preview() { applied = { ...draft }; store.set('reading', applied); syncControls(); render(); }
+  function updateHistoryButtons() { $('#wUndo').disabled = !past.length; $('#wRedo').disabled = !future.length; }
+  function apply() {
+    preview();
+    if (Object.keys(defaults).some(k => committed[k] !== applied[k])) {
+      past.push(committed); committed = { ...applied }; future = [];
+    }
+    updateHistoryButtons();
+  }
+  function step(from, to) {
+    if (!from.length) return;
+    to.push(committed); committed = from.pop(); draft = { ...committed };
+    $('#preset').value = ''; preview(); updateHistoryButtons();
+  }
+  $('#wUndo').onclick = () => step(past, future);
+  $('#wRedo').onclick = () => step(future, past);
+  updateHistoryButtons();
   function openWidget(open) {
     if (open) { draft = { ...applied }; syncControls(); $('#preset').value = ''; }
     $('#widget').hidden = !open;
@@ -98,7 +116,7 @@ if (page === 'reading') {
   $('#ct').onclick = () => openWidget($('#widget').hidden);
   $$('[data-tab]').forEach(b => b.onclick = () => showTab(b.dataset.tab));
   $$('button[data-key]').forEach(b => b.onclick = () => { draft[b.dataset.key] = b.dataset.value; apply(); });
-  $$('input[data-key]').forEach(i => i.oninput = () => { draft[i.dataset.key] = Number(i.value); apply(); });
+  $$('input[data-key]').forEach(i => { i.oninput = () => { draft[i.dataset.key] = Number(i.value); preview(); }; i.onchange = apply; });
   $('#leftOnly').onchange = e => { draft.leftOnly = e.target.checked; apply(); };
   $('#preset').onchange = e => { draft = { ...presets[e.target.value] }; apply(); };
   $('#reset').onclick = () => { draft = { ...defaults }; $('#preset').value = ''; apply(); };
@@ -182,7 +200,7 @@ if (page === 'notes') {
     $('#doc').className = 'doc ' + (s.clean ? 'clean' : 'raw');
     if (s.clean) formatClean($('#doc'), s.text);
   });
-  textInput(text => h.set({ text, clean:false }));
+  textInput(text => { $('#toast').hidden = true; h.set({ text, clean:false }); });
   $('#clean').onclick = () => {
     const typed = $('#manual').value;
     const s = typed.trim() ? { text:typed, clean:false } : h.get();
@@ -190,10 +208,22 @@ if (page === 'notes') {
     if (s.clean) return toast('These notes are already clean.');
     h.set({ ...s, clean:true });
   };
-  $('#new').onclick = () => {
-    if (!h.get().text) { showDoc(''); return toast('Ready for new text.'); }
+  // Confirm before clearing (error prevention)
+  const dialog = document.body.appendChild(document.createElement('dialog'));
+  dialog.className = 'confirm';
+  dialog.setAttribute('aria-labelledby', 'confirmTitle');
+  dialog.innerHTML = '<form method="dialog"><h2 id="confirmTitle">Clear all notes?</h2><div><button class="btn" value="cancel" autofocus>Cancel</button><button class="btn danger" value="clear">Clear</button></div></form>';
+  dialog.onclose = () => {
+    if (dialog.returnValue !== 'clear') return;
     h.set({ text:'', clean:false });
     toast('Notes cleared.', h.undo);
+  };
+  $('#new').onclick = () => {
+    if (!h.get().text && !$('#manual').value.trim()) { showDoc(''); return toast('Ready for new text.'); }
+    // keep anything typed but not yet loaded, so Undo can restore it
+    if (!h.get().text) h.set({ text:$('#manual').value, clean:false });
+    dialog.returnValue = '';
+    dialog.showModal();
   };
 }
 
