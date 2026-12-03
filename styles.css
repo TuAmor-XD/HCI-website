@@ -134,3 +134,14 @@ h1,h2,h3,.brand,.widget-head strong{font-weight:700;letter-spacing:-.01em}
 .hist{background:var(--gray);border:0;border-radius:99px;padding:2px 8px;font-size:.75rem}
 .hist:disabled{opacity:.45;cursor:default}
 .widget-head select{width:100%;order:1}
+
+/* Suggested fixes: highlight the one about to be selected */
+.fixes button{border-radius:10px;padding:6px 10px;transition:background .15s,color .15s}
+.fixes button:hover,.fixes button:focus-visible{background:var(--blue);color:var(--accent-text)}
+.fixes button:hover b,.fixes button:focus-visible b,
+:root[data-theme="dark"] .fixes button:hover b,:root[data-theme="dark"] .fixes button:focus-visible b{color:inherit}
+
+/* Empty text box: hint for double-click typing */
+.drop-empty{text-align:center;padding:16px;user-select:none}
+.drop-empty .icons{justify-content:center}
+.hint{margin:0 0 16px;font-size:.95rem}

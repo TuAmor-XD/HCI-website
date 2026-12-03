@@ -139,6 +139,7 @@ function textInput(onText) {
     try { const t = await navigator.clipboard.readText(); t.trim() ? load(t) : showManual(); }
     catch { showManual(); }
   };
+  drop.ondblclick = e => { if (!$('#dropEmpty').hidden && !e.target.closest('button')) showManual(); };
   $('#uploadBtn').onclick = () => file.click();
   file.onchange = () => { readFile(file.files[0]); file.value = ''; };
   manual.onchange = () => load(manual.value);
@@ -193,6 +194,17 @@ function history_(initial, render) {
   return api;
 }
 
+/* Confirm before clearing (error prevention). Returns a function that opens the dialog. */
+function confirmDialog(question, onClear) {
+  const dialog = document.body.appendChild(document.createElement('dialog'));
+  dialog.className = 'confirm';
+  dialog.setAttribute('aria-labelledby', 'confirmTitle');
+  dialog.innerHTML = '<form method="dialog"><h2 id="confirmTitle"></h2><div><button class="btn" value="cancel" autofocus>Cancel</button><button class="btn danger" value="clear">Clear</button></div></form>';
+  dialog.querySelector('h2').textContent = question;
+  dialog.onclose = () => { if (dialog.returnValue === 'clear') onClear(); };
+  return () => { dialog.returnValue = ''; dialog.showModal(); };
+}
+
 /* ---------- Clean My Notes ---------- */
 if (page === 'notes') {
   const h = history_(store.get('notes', { text:'', clean:false }), s => {
@@ -208,22 +220,15 @@ if (page === 'notes') {
     if (s.clean) return toast('These notes are already clean.');
     h.set({ ...s, clean:true });
   };
-  // Confirm before clearing (error prevention)
-  const dialog = document.body.appendChild(document.createElement('dialog'));
-  dialog.className = 'confirm';
-  dialog.setAttribute('aria-labelledby', 'confirmTitle');
-  dialog.innerHTML = '<form method="dialog"><h2 id="confirmTitle">Clear all notes?</h2><div><button class="btn" value="cancel" autofocus>Cancel</button><button class="btn danger" value="clear">Clear</button></div></form>';
-  dialog.onclose = () => {
-    if (dialog.returnValue !== 'clear') return;
+  const ask = confirmDialog('Clear all notes?', () => {
     h.set({ text:'', clean:false });
     toast('Notes cleared.', h.undo);
-  };
+  });
   $('#new').onclick = () => {
     if (!h.get().text && !$('#manual').value.trim()) { showDoc(''); return toast('Ready for new text.'); }
     // keep anything typed but not yet loaded, so Undo can restore it
     if (!h.get().text) h.set({ text:$('#manual').value, clean:false });
-    dialog.returnValue = '';
-    dialog.showModal();
+    ask();
   };
 }
 
@@ -248,10 +253,14 @@ if (page === 'teacher') {
     });
     if (score === 100) box.innerHTML = '<span class="check" aria-label="All fixes applied">&#9745;&#65038;</span>';
   });
-  textInput(text => h.set({ text, done:[] }));
-  $('#new').onclick = () => {
-    if (!h.get().text) { showDoc(''); return toast('Ready for new text.'); }
+  textInput(text => { $('#toast').hidden = true; h.set({ text, done:[] }); });
+  const ask = confirmDialog('Clear all text?', () => {
     h.set({ text:'', done:[] });
     toast('Preview cleared.', h.undo);
+  });
+  $('#new').onclick = () => {
+    if (!h.get().text && !$('#manual').value.trim()) { showDoc(''); return toast('Ready for new text.'); }
+    if (!h.get().text) h.set({ text:$('#manual').value, done:[] });
+    ask();
   };
 }
