@@ -111,7 +111,6 @@ h1,h2,h3,.brand,.widget-head strong{font-weight:700;letter-spacing:-.01em}
 .meter span{background:var(--surface);border-radius:99px;padding:0 10px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
-/* Default size = 140% zoom (desktop screens only) */
 @media(min-width:1000px){
   html{zoom:1.4}
   body{min-height:calc(100vh / 1.4)}
@@ -119,7 +118,6 @@ h1,h2,h3,.brand,.widget-head strong{font-weight:700;letter-spacing:-.01em}
   .widget{max-height:calc(75vh / 1.4)}
 }
 
-/* Clear-notes confirmation dialog */
 .confirm{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:20px;padding:24px;min-width:280px;text-align:center}
 .confirm::backdrop{background:#19172499}
 .confirm h2{margin:0 0 20px;font-size:1.2rem}
