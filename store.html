@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClearType - Chrome Web Store (demo)</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Lexend:wght@400;700&family=Dancing+Script&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic/index.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="store">
+
+<main>
+<section class="store">
+  <a class="btn" href="index.html">&#8617; <span data-i18n="back">Back</span></a>
+  <h1>Chrome Web Store <small>(demo mockup)</small></h1>
+  <div class="panel">
+    <div class="listing">
+      <div class="logo">CT</div>
+      <div><h2>ClearType</h2><p data-i18n="tagline">“Making web content readable for every mind”</p></div>
+      <button class="btn" id="install" data-i18n="install">INSTALL</button>
+    </div>
+    <div class="shots"><div></div><div></div></div>
+  </div>
+</section>
+</main>
+<div class="toast" id="toast" role="status" hidden><span id="toastText"></span><button class="btn" id="toastUndo" data-i18n="undo" hidden>Undo</button></div>
+<script src="app.js"></script>
+</body>
+</html>

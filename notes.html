@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClearType - Clean My Notes</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Lexend:wght@400;700&family=Dancing+Script&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic/index.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="notes">
+<header class="topbar">
+  <a class="brand" href="index.html">ClearType</a>
+  <nav class="tabs"><a class="btn" href="reading.html" data-i18n="reading">Reading View [Demo]</a><a class="btn active" href="notes.html" data-i18n="notes">Clean My Notes</a><a class="btn" href="teacher.html" data-i18n="teacher">Teacher Preview</a></nav>
+  <button class="gear" id="gear" aria-label="Settings" aria-expanded="false">&#9881;&#65038;</button>
+  <div class="settings" id="settings" hidden>
+    <div class="row"><span aria-hidden="true">&#9728;&#65038;</span>
+      <div class="segment" role="group" aria-label="Theme">
+        <button data-theme-choice="light" data-i18n="light">Light</button>
+        <button data-theme-choice="dark" data-i18n="dark">Dark</button>
+        <button data-theme-choice="system" data-i18n="system">System</button>
+      </div>
+    </div>
+    <div class="row"><span class="langicon" aria-hidden="true">A文</span>
+      <select id="language" aria-label="Language">
+        <option value="en">English</option><option value="es">Español</option><option value="fr">Français</option>
+      </select>
+    </div>
+  </div>
+</header>
+<main>
+<section class="content">
+  <h1 data-i18n="notes">Clean My Notes</h1>
+  <div class="panel">
+    <div class="drop" id="drop">
+  <div class="drop-empty" id="dropEmpty">
+    <div class="icons">
+      <button class="icon" id="pasteBtn" aria-label="Paste from clipboard" title="Paste from clipboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h8v4H8zM4 4h2v4h12V4h2v7h-9v11H4z"/><path d="M13 13h8v9h-8z"/></svg></button>
+      <span>/</span>
+      <button class="icon" id="uploadBtn" aria-label="Upload a text file" title="Upload a .txt or .md file"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5 2h10l5 5v15H5zM12.5 9 8 14h3v5h3v-5h3z"/></svg></button>
+    </div>
+  </div>
+  <textarea id="manual" aria-label="Paste your text" placeholder="Press Ctrl+V / Cmd+V or type here, then click outside the box" hidden></textarea>
+  <div class="doc" id="doc" hidden></div>
+  <input type="file" id="file" accept=".txt,.md,text/plain" hidden>
+</div>
+    <div class="actions">
+      <button class="btn wide center" id="clean" data-i18n="clean">Clean Notes</button>
+      <button class="btn wide" id="undo" data-i18n="undo">Undo</button>
+      <button class="btn wide" id="new" data-i18n="new">New</button>
+    </div>
+  </div>
+</section>
+</main>
+<div class="toast" id="toast" role="status" hidden><span id="toastText"></span><button class="btn" id="toastUndo" data-i18n="undo" hidden>Undo</button></div>
+<script src="app.js"></script>
+</body>
+</html>

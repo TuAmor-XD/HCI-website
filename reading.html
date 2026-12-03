@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClearType - Reading View</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Lexend:wght@400;700&family=Dancing+Script&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic/index.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="reading">
+<header class="topbar">
+  <a class="brand" href="index.html">ClearType</a>
+  <nav class="tabs"><a class="btn active" href="reading.html" data-i18n="reading">Reading View [Demo]</a><a class="btn" href="notes.html" data-i18n="notes">Clean My Notes</a><a class="btn" href="teacher.html" data-i18n="teacher">Teacher Preview</a></nav>
+  <button class="gear" id="gear" aria-label="Settings" aria-expanded="false">&#9881;&#65038;</button>
+  <div class="settings" id="settings" hidden>
+    <div class="row"><span aria-hidden="true">&#9728;&#65038;</span>
+      <div class="segment" role="group" aria-label="Theme">
+        <button data-theme-choice="light" data-i18n="light">Light</button>
+        <button data-theme-choice="dark" data-i18n="dark">Dark</button>
+        <button data-theme-choice="system" data-i18n="system">System</button>
+      </div>
+    </div>
+    <div class="row"><span class="langicon" aria-hidden="true">A文</span>
+      <select id="language" aria-label="Language">
+        <option value="en">English</option><option value="es">Español</option><option value="fr">Français</option>
+      </select>
+    </div>
+  </div>
+</header>
+<main>
+<section class="content">
+  <div class="title-row"><h1 data-i18n="reading">Reading View [Demo]</h1>
+    <button class="ct" id="ct" aria-label="Open ClearType widget" aria-expanded="false">CT</button></div>
+  <aside class="widget" id="widget" hidden>
+    <div class="widget-head"><strong>ClearType</strong>
+      <select id="preset" aria-label="Preset"><option value="" disabled selected>Preset</option>
+        <option value="default">Default</option><option value="compact">Compact</option><option value="spacious">Spacious</option>
+        <option value="night">Night</option><option value="large">Large Print</option></select></div>
+    <div class="segment"><button data-tab="text">Text</button><button data-tab="color">Color</button><button data-tab="layout">Layout</button></div>
+    <div data-panel="text"><p>Font Style:</p><div class="choices"><button data-key="font" data-value="dyslexic">OpenDyslexic</button><button data-key="font" data-value="verdana">Verdana</button><button data-key="font" data-value="lexend">Lexend</button></div><label>Font Size:<input type="range" data-key="size" min="12" max="28" step="1"></label><label>Letter Spacing:<input type="range" data-key="letter" min="0" max="4" step="0.25"></label><label>Line Spacing:<input type="range" data-key="line" min="1.1" max="2.4" step="0.1"></label><label>Word Spacing:<input type="range" data-key="word" min="0" max="10" step="0.5"></label></div>
+    <div data-panel="color" hidden><p>Background Tint</p><div class="choices"><button data-key="tint" data-value="white">White</button><button data-key="tint" data-value="cream">Cream</button><button data-key="tint" data-value="blue">Blue</button><button data-key="tint" data-value="gray">Gray</button><button data-key="tint" data-value="yellow">Yellow</button></div>
+      <p>Text Color:</p><div class="choices"><button data-key="color" data-value="black">Black</button><button data-key="color" data-value="darkgray">Dark Gray</button><button data-key="color" data-value="navy">Navy</button></div></div>
+    <div data-panel="layout" hidden><label>Column Width:<input type="range" data-key="width" min="220" max="800" step="10"></label>
+      <p>Text Alignment:</p><label class="switch"><input type="checkbox" id="leftOnly"> Left align only</label></div>
+    <div class="widget-foot"><button class="btn" id="reset">Reset to Default</button><button class="btn" id="done">Done</button></div>
+  </aside>
+  <article class="reader" id="reader"><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi pellentesque purus nibh, nec rhoncus sem consequat at. Proin facilisis dignissim dui, nec eleifend diam. Orci varius natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Cras varius eget ante in sodales. Sed non ex eget enim gravida sodales et at augue. Sed quis hendrerit nunc. Cras consequat ornare maximus. Nullam vestibulum eu ligula et volutpat. Nam in fringilla orci. Aliquam et pharetra justo. Aliquam eget facilisis orci. Nam vestibulum tortor nec odio eleifend pellentesque. In non orci eget lacus fringilla euismod quis id magna. Quisque blandit metus at odio finibus, eu elementum ex tincidunt.</p></article>
+</section>
+</main>
+<div class="toast" id="toast" role="status" hidden><span id="toastText"></span><button class="btn" id="toastUndo" data-i18n="undo" hidden>Undo</button></div>
+<script src="app.js"></script>
+</body>
+</html>
